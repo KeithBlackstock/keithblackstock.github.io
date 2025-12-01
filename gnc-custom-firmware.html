@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>GNC &#8211; Blackstock</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&amp;family=Cardo:ital,wght@0,400;0,700;1,400&amp;display=swap" />
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 2rem;
+			padding: min(6.5rem, 8vw) 2rem 3rem;
+			box-sizing: border-box;
+			background-color: #f9f9f9;
+			color: #111111;
+			font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+		}
+		h1 {
+			font-family: Cardo, serif;
+			font-weight: 400;
+			text-align: center;
+			margin: 0;
+		}
+		h2 {
+			font-family: Cardo, serif;
+			font-weight: 400;
+			text-align: center;
+			margin: 0;
+		}
+		img, video {
+			max-width: min(1024px, 100%);
+			width: 100%;
+			height: auto;
+			border-radius: 0.5rem;
+			box-shadow: 6px 6px 9px rgba(0,0,0,.2);
+		}
+		.image-row {
+			display: flex;
+			gap: 1rem;
+			max-width: min(1024px, 100%);
+			width: 100%;
+		}
+		.image-row img {
+			width: 0;
+			max-width: none;
+			flex: 1 1 0;
+		}
+		p {
+			max-width: 620px;
+			line-height: 1.55;
+			margin: 0;
+			font-family: Cardo, serif;
+		}
+		p a {
+			color: #111111;
+		}
+		p a:hover {
+			color: #636363;
+		}
+		.site-nav {
+			position: fixed;
+			top: 50%;
+			left: 1.5rem;
+			transform: translateY(-50%);
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+			font-family: Cardo, serif;
+			font-size: 1.1rem;
+			line-height: 1.2;
+			z-index: 1000;
+		}
+		.site-nav a {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			text-decoration: none;
+		}
+		.site-nav-chevron {
+			display: inline-block;
+			width: 0.8rem;
+			font-size: 1.75rem;
+			line-height: 1;
+		}
+		.site-nav a:not([aria-current]) .site-nav-chevron {
+			visibility: hidden;
+		}
+		.site-nav a[aria-current] {
+			font-weight: 700;
+		}
+		@media (max-width: 1500px) {
+			.site-nav {
+				position: static;
+				transform: none;
+				flex-direction: row;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.5rem 1.5rem;
+			}
+		}
+		@media (max-width: 600px) {
+			.site-nav {
+				flex-direction: column;
+				align-items: center;
+			}
+		}
+		.site-nav a {
+			color: #111111;
+		}
+		.site-nav a:hover {
+			color: #636363;
+		}
+	</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+<a href="index.html"><span class="site-nav-chevron">&#8250;</span><span>Home</span></a>
+<a href="gnc-custom-firmware.html" aria-current="page"><span class="site-nav-chevron">&#8250;</span><span>GNC</span></a>
+<a href="pilot-3.html"><span class="site-nav-chevron">&#8250;</span><span>Pilot-3</span></a>
+<a href="glass-box.html"><span class="site-nav-chevron">&#8250;</span><span>Glass Box</span></a>
+</nav>
+<h1>GNC</h1>
+<img width="1031" height="655" src="images/MAV_navigation.png" alt="MAV navigation" />
+<p>The cool thing about the modern drone hobby is that (just about) everything has already been figured out by the DIY community.</p>
+<p>This hasn&#8217;t stopped me from rolling my own autopilot logic, compiling bespoke firmware, and eventually designing my own flight controller&#8230;</p>
+<p>But I&#8217;m getting ahead of myself. The first step was to familiarize myself with INAV source code to the point of being able to mod it. Here&#8217;s a few of the changes I&#8217;ve made.</p>
+
+<h2>GATED</h2>
+<p>An AUX-selectable roll-limiting mode. It only attenuates pilot roll input in the direction that would increase the current bank angle &#8212; as roll approaches a configurable max, same-direction stick input tapers toward zero, but rolling back toward level is always available. No auto-leveling, no attitude hold, just a soft ceiling on bank angle.</p>
+
+<h2>LEVEL</h2>
+<p>An alternative to INAV&#8217;s stock ANGLE mode. Rather than cascading through a PID outer loop that outputs a rotation rate, LEVEL blends self-leveling with raw manual passthrough based on stick deflection &#8212; at center stick the aircraft fully self-levels, at full deflection control hands off to completely unassisted flight. It also compensates pitch for bank angle, so altitude holds through turns without fighting for lift.</p>
+
+<h2>DIVE</h2>
+<p>A throttle-limiting mode for fixed-wing aircraft. It attenuates throttle proportionally to nose-down pitch angle, cutting to idle at a configurable dive angle, so the motor spools down automatically in a dive and comes right back the instant the nose comes up.</p>
+
+<h2>PATH</h2>
+<p>An AUX-selectable, pilot-supervised roll-steering mode. It autonomously banks the aircraft along a pure-pursuit route through the loaded mission&#8217;s waypoints, but only ever touches roll &#8212; pitch, yaw, and throttle stay under full pilot control the whole time, so airspeed, altitude, and heading corrections are never taken away. If the route ends or no mission is loaded, it just holds wings-level instead of steering blindly.</p>
+
+<p>You can view the code <a href="https://github.com/KeithBlackstock/inav_GATE_edited/tree/main" target="_blank" rel="noreferrer noopener">here</a>.</p>
+
+<h2>Obstacle-Avoidance Control-Law Simulation</h2>
+<p>To validate the roll/pitch logic before trusting it to real hardware, I built a real-time 3D flight simulator (Python + Three.js). The aircraft flies a simple PD-controlled, wings-level path until terrain enters an ellipsoidal &#8220;Region of Avoidance&#8221; projected ahead along its velocity vector &#8212; at which point the penetration depth and surface normal of the nearest threat drive proportional roll and pitch corrections to steer clear, all while holding airspeed and compensating for gravity.</p>
+<p>You can view the code <a href="https://github.com/KeithBlackstock/Aircraft-Simulation" target="_blank" rel="noreferrer noopener">here</a>.</p>
+<video width="1024" height="576" autoplay loop muted playsinline preload="metadata">
+	<source src="videos/obstacle_avoidance_simulation.mp4" type="video/mp4" />
+</video></body>
+</html>
