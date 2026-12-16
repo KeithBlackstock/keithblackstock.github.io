@@ -293,6 +293,9 @@
 <tr class="has-formula" data-formula="\Gamma_{\text{eff}} = \Gamma_{\text{eq}} + \Delta \Gamma_{\text{offset}} = (4 / C_{L_\alpha}) \cdot (|C_{\ell_\beta,\text{dihedral}}| + |C_{Y_\beta}| \cdot Z_{CP} / b)"><td>$\Gamma_\text{eff}$</td><td>$\approx 4.5^\circ$</td></tr>
 <tr><td>$Z_{CP}$</td><td>$0.035\;\text{m}$</td></tr>
 <tr><td>$l_t$</td><td>$0.205\;\text{m}$</td></tr>
+<tr><td>$\theta$</td><td>$42.5^\circ$</td></tr>
+<tr><td>$A_r$</td><td>$28.2\;\text{cm}^2$</td></tr>
+<tr><td>$s$</td><td>$0.298$</td></tr>
 <tr><td>$MAC$</td><td>$0.0854\;\text{m}$</td></tr>
 <tr><td>$AR$</td><td>$7.09$</td></tr>
 <tr><td>$I_{xx}$</td><td>$4.76 \times 10^{-3}\ \text{kg} \cdot \text{m}^2$</td></tr>
@@ -312,8 +315,9 @@
 <tr class="has-formula" data-formula="C_{n_p} \approx -\frac{C_L}{8},\quad C_L = C_{L_\alpha}\left(\alpha_{\text{trim}} - \alpha_0\right)"><td>$C_{n_p}$</td><td>$-0.087\;\text{rad}^{-1}$</td></tr>
 <tr class="has-formula" data-formula="C_{\ell_r} \approx \frac{C_L}{4},\quad C_L = C_{L_\alpha}\left(\alpha_{\text{trim}} - \alpha_0\right)"><td>$C_{\ell_r}$</td><td>$0.174\;\text{rad}^{-1}$</td></tr>
 <tr class="has-formula" data-formula="C_{n_r} = -2\,a_v C_V \frac{l_t}{b}"><td>$C_{n_r}$</td><td>$-0.157\;\text{rad}^{-1}$</td></tr>
-<tr class="has-formula" data-formula="k_{\text{yaw}}=\rho\left(A_r\sin^2\theta\right)l_t"><td>$k_\text{yaw}$</td><td>$3.23 \times 10^{-4}$</td></tr>
-<tr class="has-formula" data-formula="k_{\text{pitch}}=\rho\left(A_r\cos^2\theta\right)l_t"><td>$k_\text{pitch}$</td><td>$3.85 \times 10^{-4}$</td></tr>
+<tr class="has-formula" data-formula="\tau = 1-\frac{\theta_f-\sin\theta_f}{\pi},\quad \theta_f=\arccos(2s-1)"><td>$\tau$</td><td>$0.659$</td></tr>
+<tr class="has-formula" data-formula="k_{\text{yaw}}=\frac{\rho}{2}\left(\frac{A_r}{s}\,a_v\,\tau\sin\theta\right)l_t"><td>$k_\text{yaw}$</td><td>$2.02 \times 10^{-3}$</td></tr>
+<tr class="has-formula" data-formula="k_{\text{pitch}}=\frac{\rho}{2}\left(\frac{A_r}{s}\,a_v\,\tau\cos\theta\right)l_t"><td>$k_\text{pitch}$</td><td>$2.21 \times 10^{-3}$</td></tr>
 </tbody>
 </table>
 </div>
