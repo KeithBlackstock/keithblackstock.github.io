@@ -7,6 +7,9 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&amp;family=Cardo:ital,wght@0,400;0,700;1,400&amp;display=swap" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 	<style>
 		body {
 			margin: 0;
@@ -57,6 +60,9 @@
 			line-height: 1.55;
 			margin: 0;
 			font-family: Cardo, serif;
+		}
+		.equation .katex-display {
+			margin: 0;
 		}
 		p a {
 			color: #111111;
@@ -133,5 +139,23 @@
 <p>To test control laws before trusting them to real hardware, I built a real-time 6-DOF flight simulator of my own aircraft (Python + Three.js), flown live with a gamepad. It runs ports of the Pilot-3 firmware&#8217;s flight modes &#8212; direct, stability assist, PATH, and cruise &#8212; on an aerodynamic model that includes stall, propwash, bench-measured ruddervator throws, and wind with gusts. Sim flights are logged in the same format as real ones, so both go through the same analysis and visualization tools. Below is a simulated flight under stability assist; the ribbon traces the wing&#8217;s attitude and is colored by ground speed.</p>
 <p>You can view the code <a href="https://github.com/KeithBlackstock/SimpleAircraftSim" target="_blank" rel="noreferrer noopener">here</a>.</p>
 <img width="840" height="600" loading="lazy" decoding="async" src="images/sim_flight.gif" alt="Simulated flight path with a ribbon showing wing attitude, colored by ground speed" />
+<p>Over the past month, I&#8217;ve accumulated enough flight logs to characterize how Glass Box actually flies. Using them as a reference, I tuned the simulator&#8217;s parameters until it reproduced the aircraft&#8217;s behavior in the air. The match is qualitative, and somewhat idealized, but the sim now handles recognizably like the real thing.</p>
+<p>What I observed flying both the real and simulated aircraft led me to explore an alternative attitude loop: PAFF (Proportional, Attenuating, Feed-Forward). It replaces the usual derivative (D) term with an attenuating (A) one. With attitude error $e = \theta - \theta_\text{target}$, rotation rate $\dot\theta$, and the same stick feed-forward $u_\text{FF}$ in both, the two loops compare as follows:</p>
+<div class="equation">$$u_\text{D} = -\left(K_p\,e + K_d\,\dot\theta\right) + u_\text{FF}$$</div>
+<div class="equation">$$u_\text{A} = -\frac{K_p\,e}{1 + K_a\,|\dot\theta|} + u_\text{FF}$$</div>
+<p>D adds a command of its own. Even at zero error, any rotation (or gyro noise) still moves the surfaces by $K_d\,\dot\theta$. That damps the motion only if it arrives on time. For an oscillation of frequency $\omega$ and a total loop delay $\tau$, the energy D adds per cycle scales as</p>
+<div class="equation">$$\Delta E_\text{D} \propto -K_d \cos(\omega\tau)$$</div>
+<p>Once the lag $\omega\tau$ passes 90&#176;, the sign flips and D pushes with the motion instead of against it, &#8220;pumping&#8221; the oscillation it was meant to damp. That is a real concern on an aircraft that rolls by way of yaw, where phase lag is built in.</p>
+<p>A only scales the proportional command down. Apart from feed-forward, the output can never exceed $K_p\,|e|$, never opposes the correction, and vanishes when the error does, so there is no separate rate-driven command to arrive late. At $K_a = 0.01$, for example, a 100&#176;/s rotation halves the correction. The tradeoff is that A eases off rather than actively braking, so the damping itself has to come from the airframe.</p>
+<script>
+	document.addEventListener("DOMContentLoaded", function() {
+		renderMathInElement(document.body, {
+			delimiters: [
+				{ left: "$$", right: "$$", display: true },
+				{ left: "$", right: "$", display: false }
+			]
+		});
+	});
+</script>
 </body>
 </html>
