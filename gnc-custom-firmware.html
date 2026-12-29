@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>GNC &#8211; Blackstock</title>
+	<title>INAV &#8211; Blackstock</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&amp;family=Cardo:ital,wght@0,400;0,700;1,400&amp;display=swap" />
@@ -122,15 +122,15 @@
 <body>
 <nav class="site-nav" aria-label="Site">
 <a href="index.html"><span class="site-nav-chevron">&#8250;</span><span>Home</span></a>
-<a href="gnc-custom-firmware.html" aria-current="page"><span class="site-nav-chevron">&#8250;</span><span>GNC</span></a>
+<a href="gnc-custom-firmware.html" aria-current="page"><span class="site-nav-chevron">&#8250;</span><span>INAV</span></a>
 <a href="pilot-3.html"><span class="site-nav-chevron">&#8250;</span><span>Pilot-3</span></a>
 <a href="glass-box.html"><span class="site-nav-chevron">&#8250;</span><span>Glass Box</span></a>
+<a href="analysis.html"><span class="site-nav-chevron">&#8250;</span><span>Analysis</span></a>
 </nav>
-<h1>GNC</h1>
+<h1>INAV</h1>
 <img width="1031" height="655" src="images/MAV_navigation.png" alt="MAV navigation" />
 <p>The cool thing about the modern drone hobby is that (just about) everything has already been figured out by the DIY community.</p>
-<p>This hasn&#8217;t stopped me from rolling my own autopilot logic, compiling bespoke firmware, and eventually designing my own flight controller&#8230;</p>
-<p>But I&#8217;m getting ahead of myself. The first step was to familiarize myself with INAV source code to the point of being able to mod it. Here&#8217;s a few of the changes I&#8217;ve made.</p>
+<p>Here&#8217;s what I was able to add on top of INAV 9.0.1 after forking and modifying the codebase:</p>
 
 <h2>GATED</h2>
 <p>An AUX-selectable roll-limiting mode. It only attenuates pilot roll input in the direction that would increase the current bank angle &#8212; as roll approaches a configurable max, same-direction stick input tapers toward zero, but rolling back toward level is always available. No auto-leveling, no attitude hold, just a soft ceiling on bank angle.</p>
@@ -145,9 +145,5 @@
 <p>An AUX-selectable, pilot-supervised roll-steering mode. It autonomously banks the aircraft along a pure-pursuit route through the loaded mission&#8217;s waypoints, but only ever touches roll &#8212; pitch, yaw, and throttle stay under full pilot control the whole time, so airspeed, altitude, and heading corrections are never taken away. If the route ends or no mission is loaded, it just holds wings-level instead of steering blindly.</p>
 
 <p>You can view the code <a href="https://github.com/KeithBlackstock/inav_GATE_edited/tree/main" target="_blank" rel="noreferrer noopener">here</a>.</p>
-
-<h2>Flight Simulation</h2>
-<p>To test control laws before trusting them to real hardware, I built a real-time 6-DOF flight simulator of my own aircraft (Python + Three.js), flown live with a gamepad. It runs ports of the Pilot-3 firmware&#8217;s flight modes &#8212; direct, stability assist, PATH, and cruise &#8212; on an aerodynamic model that includes stall, propwash, bench-measured ruddervator throws, and wind with gusts. Sim flights are logged in the same format as real ones, so both go through the same analysis and visualization tools. Below is a simulated flight under stability assist; the ribbon traces the wing&#8217;s attitude and is colored by ground speed.</p>
-<p>You can view the code <a href="https://github.com/KeithBlackstock/SimpleAircraftSim" target="_blank" rel="noreferrer noopener">here</a>.</p>
-<img width="840" height="600" loading="lazy" decoding="async" src="images/sim_flight.gif" alt="Simulated flight path with a ribbon showing wing attitude, colored by ground speed" /></body>
+</body>
 </html>
