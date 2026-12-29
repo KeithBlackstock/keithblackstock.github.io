@@ -147,6 +147,8 @@
 <div class="equation">$$\Delta E_\text{D} \propto -K_d \cos(\omega\tau)$$</div>
 <p>Once the lag $\omega\tau$ passes 90&#176;, the sign flips and D pushes with the motion instead of against it, &#8220;pumping&#8221; the oscillation it was meant to damp. That is a real concern on an aircraft that rolls by way of yaw, with a non-ignorable transport delay.</p>
 <p>A only scales the proportional command down. Apart from feed-forward, the output can never exceed $K_p\,|e|$, never opposes the correction, and vanishes when the error does, so there is no separate rate-driven command to arrive late. The tradeoff is that A eases off rather than actively braking, so the damping itself has to come from the airframe.</p>
+<p>In simulation, the PAFF configuration reliably captures a series of waypoints, suggesting the underlying guidance system is sound. The next step is hardware: a second Glass Box (GB-2) will correct the original&#8217;s dihedral/washout imbalance and control linkage slop, my prime suspects for its in-flight divergence.</p>
+<p>I&#8217;m holding off on declaring &#8220;it works&#8221; until the aircraft completes an autonomous mission in the real world, but all signs point positive.</p>
 <script>
 	document.addEventListener("DOMContentLoaded", function() {
 		renderMathInElement(document.body, {
